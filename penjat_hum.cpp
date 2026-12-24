@@ -1,9 +1,8 @@
 #include "penjat_hum.hpp"
-#include <cstdlib>
 using namespace std;
 
 penjat_hum::penjat_hum(const diccionari& D) {
-    if (D.num_pal() == 0) throw error(DICC_BUIT);
+    if (D.num_pal() <= 1) throw error(DICC_BUIT);
     _dicc = &D;
     _max_errors = 0;      
     _rondes = 0;
@@ -39,16 +38,13 @@ penjat_hum& penjat_hum::operator=(const penjat_hum& a) {
     return *this;
 }
 
-penjat_hum::~penjat_hum() noexcept {
-    if (_dicc != nullptr) {
-        delete _dicc;
-    }
-}
+/* Cost: Θ(1) */
+penjat_hum::~penjat_hum() noexcept {}
 
 void penjat_hum::nova_paraula(nat num_err) {
     if (num_err == 0) throw error(ERRORS_INCORRECTE);
-    nat aleatori = rand() % _dicc->num_pal();
-    _paraula = _dicc[aleatori];
+    nat aleatori = rand() % (_dicc->num_pal() - 1) + 1;
+    _paraula = (*_dicc)[aleatori];
     _parcial = _paraula;
     _errors = "";
     _max_errors = num_err;
