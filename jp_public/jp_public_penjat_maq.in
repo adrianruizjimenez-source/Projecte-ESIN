@@ -1,0 +1,274 @@
+##!----------------------------------------------
+##!
+##! JOCS DE PROVES DE LA CLASSE PENJAT_MAQ
+##!
+##!----------------------------------------------
+##!
+##!  1. Diccionari buit
+##!  2. Diccionari 500
+##!     2.1 Nova_paraula 12 (PROBLEMATICO)
+##!     2.2 Nova_paraula 4  (HITO)
+##!     2.3 Nova_paraula 8 (SERVICIO)
+##!
+##!------------------------------------------------------------------
+##1 Diccionari buit
+##!------------------------------------------------------------------
+##!
+init d dicc
+init a penjat_maq d
+nova_paraula 5
+solucions
+#[]
+#
+nr_rondes
+#0
+nr_errors
+#0
+errors
+#
+reconstruccio
+#_____
+registra_m A []
+nr_rondes
+#1
+nr_errors
+#1
+errors
+#A
+reconstruccio
+#_____
+registra_m A []
+#Error::penjat_maq:32:Es repeteix una lletra ja registrada.
+registra_m B [1]
+nr_rondes
+#2
+nr_errors
+#1
+errors
+#A
+registra_m C [1]
+#Error::penjat_maq:33:Posicio invalida.
+reconstruccio
+#_B___
+registra_m D [2,4]
+nr_rondes
+#3
+nr_errors
+#1
+errors
+#A
+reconstruccio
+#_BD_D
+registra_m E [5]
+#Error::penjat_maq:33:Posicio invalida.
+registra_m A [4]
+#Error::penjat_maq:32:Es repeteix una lletra ja registrada.
+registra_m D [3]
+#Error::penjat_maq:32:Es repeteix una lletra ja registrada.
+registra_m E [3]
+nr_rondes
+#4
+nr_errors
+#1
+errors
+#A
+reconstruccio
+#_BDED
+solucions
+#[]
+#
+nova_paraula 3
+nr_rondes
+#0
+nr_errors
+#0
+errors
+#
+reconstruccio
+#___
+##!
+##!
+##!
+##!------------------------------------------------------------------
+##2 Diccionari 500
+##!------------------------------------------------------------------
+##!
+init d500 dicc
+load dicc500.in
+init a penjat_maq d500
+##!
+##!------------------------------------------------------------------
+##2.1 nova_paraula 12 (PROBLEMATICO)
+##!------------------------------------------------------------------
+##!
+nova_paraula 12
+nr_rondes
+#0
+nr_errors
+#0
+errors
+#
+reconstruccio
+#____________
+solucions
+#[ARCHIDUQUESA, ASTRONAUTICO, BIBLIOGRAFIA, CHIQUILLERIA, CONQUISTADOR, CORRESPONDER, DESENFRENADO, DESPEREZARSE, ELECTRIZANTE, ELIMINATORIO, HIPERTENSION, IMPONDERABLE, INSOSLAYABLE, INSUFICIENTE, INSUSTANCIAL, LICENCIATURA, MANIFESTANTE, PRENDIMIENTO, PROBLEMATICO, PROSELITISTA, SALVAGUARDAR, SICOANALISIS, SUBSTANCIOSO]
+#I
+registra_m I [9]
+nr_rondes
+#1
+nr_errors
+#0
+errors
+#
+reconstruccio
+#_________I__
+solucions
+#[ASTRONAUTICO, PROBLEMATICO]
+#O
+registra_m O [2,11]
+nr_rondes
+#2
+nr_errors
+#0
+errors
+#
+reconstruccio
+#__O______I_O
+solucions
+#[PROBLEMATICO]
+#
+##!
+##!
+##!------------------------------------------------------------------
+##2.2 nova_paraula 4 (HITO)
+##!------------------------------------------------------------------
+##!
+nova_paraula 4
+nr_rondes
+#0
+nr_errors
+#0
+errors
+#
+reconstruccio
+#____
+solucions
+#[ALFA, AMAR, AMAS, ARMA, ARPA, ASES, ASMA, ATEO, BEBE, BOLA, BURO, CATE, CAZA, CLIP, ESAS, ESES, ESTO, FIEL, HITO, HULE, IDEA, JADE, JETA, JOYA, JUGO, LATA, LAUD, MASA, MODA, NATA, PAGA, PASA, PASE, PEAS, PESA, PESE, RASA, SAGA, SARA, SAYO, SEAS, SEPA, SETO, SLIP, SOGA, TILO, TIOS, TOSE, TREN, VASO, YESO]
+#A
+registra_m A []	
+nr_rondes
+#1
+nr_errors
+#1
+errors
+#A
+reconstruccio
+#____
+solucions
+#[BEBE, BURO, CLIP, ESES, ESTO, FIEL, HITO, HULE, JUGO, PESE, SETO, SLIP, TILO, TIOS, TOSE, TREN, YESO]
+#E
+registra_m E []
+nr_rondes
+#2
+nr_errors
+#2
+errors
+#AE
+reconstruccio
+#____
+solucions
+#[BURO, CLIP, HITO, JUGO, SLIP, TILO, TIOS]
+#I
+registra_m I [1]
+nr_rondes
+#3
+nr_errors
+#2
+errors
+#AE
+reconstruccio
+#_I__
+solucions
+#[HITO, TILO, TIOS]
+#O
+registra_m O [3]
+nr_rondes
+#4
+nr_errors
+#2
+errors
+#AE
+reconstruccio
+#_I_O
+solucions
+#[HITO, TILO]
+#T
+registra_m T [2]
+nr_rondes
+#5
+nr_errors
+#2
+errors
+#AE
+reconstruccio
+#_ITO
+solucions
+#[HITO]
+#
+##!
+##!
+##!------------------------------------------------------------------
+##2.3 nova_paraula 8 (SERVICIO)
+##!------------------------------------------------------------------
+##!
+nova_paraula 8
+nr_rondes
+#0
+nr_errors
+#0
+errors
+#
+reconstruccio
+#________
+solucions
+#[ABANICAR, ALBERGUE, ALBORADA, ALBORNOZ, ALMOHADA, AMOTINAR, ANDADURA, ARAGONES, ARBOLEDA, ASEMEJAR, ASERCION, AUDICION, AVANZADA, AVISPADO, BAILABLE, BALOMPIE, BOMBONES, BROMISTA, CABEZUDO, CACHEMIR, CALENTON, CALVICIE, CARRUAJE, CEREBRAL, CHAQUETA, COMPRESA, CONGELAR, CULOMBIO, DELEITAR, DESCUIDO, DESISTIR, ELASTICO, ELEMENTO, ENCOFRAR, ESCALADA, ESGUINCE, ESTERNON, FESTIVAL, GALERIAS, GRATINAR, HERETICO, HERRERIA, HIRIENTE, HOMICIDA, IMPUGNAR, INDOMITO, INVIERNO, LENCERIA, LEOPARDO, LICENCIA, LIMONERO, MACHORRO, MALTRATO, MANIATAR, MANOTEAR, MARXISMO, PANADERO, PARAGUAS, PEDAGOGO, PEDESTAL, PERJURIO, PIROPEAR, PROSTATA, RADIADOR, REBUSCAR, RECORRER, RESALADO, RESULTAR, RESURGIR, SALPICAR, SEBORREA, SECADORA, SEMENTAL, SERVICIO, SUBSIDIO, SULFATAR, TIROTEAR, TRIPULAR, TRIUNFAR, VIAJANTE, VIGENCIA]
+#A
+registra_m A []
+nr_rondes
+#1
+nr_errors
+#1
+errors
+#A
+reconstruccio
+#________
+solucions
+#[BOMBONES, CULOMBIO, DESCUIDO, DESISTIR, ELEMENTO, ESGUINCE, ESTERNON, HERETICO, HIRIENTE, INDOMITO, INVIERNO, LIMONERO, PERJURIO, RECORRER, RESURGIR, SERVICIO, SUBSIDIO]
+#E
+registra_m E [1]
+nr_rondes
+#2
+nr_errors
+#1
+errors
+#A
+reconstruccio
+#_E______
+solucions
+#[DESCUIDO, DESISTIR, PERJURIO, RESURGIR, SERVICIO]
+#I
+registra_m I [4,6]
+nr_rondes
+#3
+nr_errors
+#1
+errors
+#A
+reconstruccio
+#_E__I_I_
+solucions
+#[SERVICIO]
+#
+##!
+##!
+##!
