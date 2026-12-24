@@ -29,14 +29,17 @@ penjat_hum& penjat_hum::operator=(const penjat_hum& a) {
             _provades[i] = a._provades[i];
         }   
     }
+    return *this;
 }
 
 penjat_hum::~penjat_hum() noexcept {
-
+    if (_dicc != nullptr) {
+        delete _dicc;
+    }
 }
 
 void penjat_hum::nova_paraula(nat num_err) {
-
+    
 }
 
 string penjat_hum::registra_ronda(char c) {
