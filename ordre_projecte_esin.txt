@@ -1,0 +1,7 @@
+1. word_toolkit
+2. penjat_hum
+3. penjat_maq
+4. dicc
+
+- Si dos algorismes tenen mateix cost temporal, agafar el més senzill
+- No basar-ho tot en el cas pitjor
