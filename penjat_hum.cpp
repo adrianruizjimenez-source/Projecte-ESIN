@@ -56,22 +56,27 @@ string penjat_hum::registra_ronda(char c) {
 
 }
 
+/* Cost: Θ(1) */
 nat penjat_hum::nr_rondes() const noexcept {
     return _rondes;
 }
 
+/* Cost: Θ(1) */
 nat penjat_hum::nr_errors() const noexcept {
     return nat(_errors.size());
 }
 
+/* Cost: Θ(1) */
 string penjat_hum::errors() const noexcept {
     return _errors;
 }
 
+/* Cost: Θ(1) */
 string penjat_hum::reconstruccio_parcial() const noexcept {
     return _parcial;
 }
 
+/* Cost: Θ(1) */
 bool penjat_hum::final() const noexcept {
     bool f = false;
     if (nat(_errors.size()) == _max_errors) f = true;
