@@ -4,6 +4,7 @@
 #include <esin/error>
 #include <esin/util>
 #include "diccionari.hpp"
+#include <random>
 
 using namespace std;
 using util::nat;
