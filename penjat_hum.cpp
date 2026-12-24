@@ -3,11 +3,9 @@
 using namespace std;
 
 penjat_hum::penjat_hum(const diccionari& D) {
+    if (D.num_pal() == 0) throw error(DICC_BUIT);
     _dicc = &D;
-    _paraula = "";
-    _parcial = "";
-    _errors = "";
-    _max_errors = 0;
+    _max_errors = 0;      
     _rondes = 0;
     for (int i = 0; i < 26; ++i) {
         _provades[i] = false;
@@ -48,9 +46,19 @@ penjat_hum::~penjat_hum() noexcept {
 }
 
 void penjat_hum::nova_paraula(nat num_err) {
-    int aleatori = rand();
+    if (num_err == 0) throw error(ERRORS_INCORRECTE);
+    nat aleatori = rand() % _dicc->num_pal();
     _paraula = _dicc[aleatori];
-    cout << "La paraula té ";
+    _parcial = _paraula;
+    _errors = "";
+    _max_errors = num_err;
+    _rondes = 0;
+    for (int i = 0; i < _parcial.size(); ++i) {
+        _parcial[i] = '_';
+    }
+    for (int i = 0; i < 26; ++i) {
+        _provades[i] = false;
+    }
 }
 
 /* Cost: Θ(k), on k és la longitud de la paraula */
@@ -58,10 +66,8 @@ string penjat_hum::registra_ronda(char c) {
     if (c <  'A' or c > 'Z') throw error(CARACTER_INVALID);
     if (_provades[c - 'A']) throw error (RONDA_REPETEIX_LLETRA);
     if (final()) throw error (PARTIDA_ACABADA);
-
     _provades[c - 'A'] = true;
     ++_rondes;
-
     bool trobat = false;
     for (nat i = 0; i < _paraula.size(); ++i) {
         if (_paraula[i] == c) {
