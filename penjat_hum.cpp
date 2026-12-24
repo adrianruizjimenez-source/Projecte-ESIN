@@ -3,6 +3,14 @@ using namespace std;
 
 penjat_hum::penjat_hum(const diccionari& D) {
     _dicc = &D;
+    _paraula = "";
+    _parcial = "";
+    _errors = "";
+    _max_errors = 0;
+    _rondes = 0;
+    for (int i = 0; i < 26; ++i) {
+        _provades[i] = false;
+    }
 }
 
 penjat_hum::penjat_hum(const penjat_hum& a) {
@@ -59,16 +67,12 @@ string penjat_hum::errors() const noexcept {
 }
 
 string penjat_hum::reconstruccio_parcial() const noexcept {
-
     return _parcial;
-
 }
 
 bool penjat_hum::final() const noexcept {
-
     bool f = false;
     if (nat(_errors.size()) == _max_errors) f = true;
     else if (_paraula == _parcial) f = true;
     return f;
-
 }
