@@ -1,4 +1,5 @@
 #include "penjat_hum.hpp"
+#include <cstdlib>
 using namespace std;
 
 penjat_hum::penjat_hum(const diccionari& D) {
@@ -47,7 +48,8 @@ penjat_hum::~penjat_hum() noexcept {
 }
 
 void penjat_hum::nova_paraula(nat num_err) {
-    
+    int aleatori = rand();
+    _paraula = _dicc[aleatori];
 }
 
 string penjat_hum::registra_ronda(char c) {
