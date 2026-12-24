@@ -42,8 +42,24 @@ void penjat_hum::nova_paraula(nat num_err) {
     
 }
 
+/* Cost: Θ(k), on k és la longitud de la paraula */
 string penjat_hum::registra_ronda(char c) {
+    if (c <  'A' or c > 'Z') throw error(CARACTER_INVALID);
+    if (_provades[c - 'A']) throw error (RONDA_REPETEIX_LLETRA);
+    if (final()) throw error (PARTIDA_ACABADA);
 
+    _provades[c - 'A'] = true;
+    ++_rondes;
+
+    bool trobat = false;
+    for (nat i = 0; i < _paraula.size(); ++i) {
+        if (_paraula[i] == c) {
+            _parcial[i] = c;
+            trobat = true;
+        }
+    }
+    if (!trobat) _errors += c;
+    return _parcial;
 }
 
 nat penjat_hum::nr_rondes() const noexcept {
@@ -59,16 +75,12 @@ string penjat_hum::errors() const noexcept {
 }
 
 string penjat_hum::reconstruccio_parcial() const noexcept {
-
     return _parcial;
-
 }
 
 bool penjat_hum::final() const noexcept {
-
     bool f = false;
     if (nat(_errors.size()) == _max_errors) f = true;
     else if (_paraula == _parcial) f = true;
     return f;
-
 }
