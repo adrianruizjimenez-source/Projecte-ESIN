@@ -1,8 +1,17 @@
 #include "penjat_hum.hpp"
+#include <cstdlib>
 using namespace std;
 
 penjat_hum::penjat_hum(const diccionari& D) {
     _dicc = &D;
+    _paraula = "";
+    _parcial = "";
+    _errors = "";
+    _max_errors = 0;
+    _rondes = 0;
+    for (int i = 0; i < 26; ++i) {
+        _provades[i] = false;
+    }
 }
 
 penjat_hum::penjat_hum(const penjat_hum& a) {
@@ -39,7 +48,8 @@ penjat_hum::~penjat_hum() noexcept {
 }
 
 void penjat_hum::nova_paraula(nat num_err) {
-    
+    int aleatori = rand();
+    _paraula = _dicc[aleatori];
 }
 
 /* Cost: Θ(k), on k és la longitud de la paraula */
@@ -62,22 +72,27 @@ string penjat_hum::registra_ronda(char c) {
     return _parcial;
 }
 
+/* Cost: Θ(1) */
 nat penjat_hum::nr_rondes() const noexcept {
     return _rondes;
 }
 
+/* Cost: Θ(1) */
 nat penjat_hum::nr_errors() const noexcept {
     return nat(_errors.size());
 }
 
+/* Cost: Θ(1) */
 string penjat_hum::errors() const noexcept {
     return _errors;
 }
 
+/* Cost: Θ(1) */
 string penjat_hum::reconstruccio_parcial() const noexcept {
     return _parcial;
 }
 
+/* Cost: Θ(1) */
 bool penjat_hum::final() const noexcept {
     bool f = false;
     if (nat(_errors.size()) == _max_errors) f = true;
