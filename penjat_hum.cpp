@@ -2,15 +2,33 @@
 using namespace std;
 
 penjat_hum::penjat_hum(const diccionari& D) {
-
+    _dicc = &D;
 }
 
 penjat_hum::penjat_hum(const penjat_hum& a) {
-
+    _dicc = a._dicc;
+    _paraula = a._paraula;
+    _parcial = a._parcial;
+    _errors = a._errors;
+    _max_errors = a._max_errors;
+    _rondes = a._rondes;
+    for (int i = 0; i < 26; ++i) {
+        _provades[i] = a._provades[i];
+    }
 }
 
 penjat_hum& penjat_hum::operator=(const penjat_hum& a) {
-
+    if (this != &a) {
+        _dicc = a._dicc;
+        _paraula = a._paraula;
+        _parcial = a._parcial;
+        _errors = a._errors;
+        _max_errors = a._max_errors;
+        _rondes = a._rondes;
+        for (int i = 0; i < 26; ++i) {
+            _provades[i] = a._provades[i];
+        }   
+    }
 }
 
 penjat_hum::~penjat_hum() noexcept {
