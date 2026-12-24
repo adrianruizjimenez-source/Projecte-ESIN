@@ -53,8 +53,24 @@ void penjat_hum::nova_paraula(nat num_err) {
     cout << "La paraula té ";
 }
 
+/* Cost: Θ(k), on k és la longitud de la paraula */
 string penjat_hum::registra_ronda(char c) {
+    if (c <  'A' or c > 'Z') throw error(CARACTER_INVALID);
+    if (_provades[c - 'A']) throw error (RONDA_REPETEIX_LLETRA);
+    if (final()) throw error (PARTIDA_ACABADA);
 
+    _provades[c - 'A'] = true;
+    ++_rondes;
+
+    bool trobat = false;
+    for (nat i = 0; i < _paraula.size(); ++i) {
+        if (_paraula[i] == c) {
+            _parcial[i] = c;
+            trobat = true;
+        }
+    }
+    if (!trobat) _errors += c;
+    return _parcial;
 }
 
 /* Cost: Θ(1) */
