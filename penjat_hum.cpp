@@ -50,7 +50,7 @@ penjat_hum::~penjat_hum() noexcept {
 void penjat_hum::nova_paraula(nat num_err) {
     int aleatori = rand();
     _paraula = _dicc[aleatori];
-    cout << "La paraula té " 
+    cout << "La paraula té ";
 }
 
 string penjat_hum::registra_ronda(char c) {
