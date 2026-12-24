@@ -15,7 +15,7 @@ bool word_toolkit::es_canonic(const string& s) noexcept {
     return ascendent;
 }
 
-/* probando */
+/* cambio */
 /* Cost: 0(n+m), on n = excl.size() i m = nº total de caràcters que conté L. */
 char word_toolkit::mes_frequent(const string& excl, const list<string>& L) noexcept {
     char c = '\0';
