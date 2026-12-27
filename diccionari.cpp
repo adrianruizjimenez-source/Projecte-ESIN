@@ -61,15 +61,21 @@ nat diccionari::num_pal() const noexcept {
 
 string diccionari::operator[](nat i) const {
     if (i >= num_pal()) throw error(INDEX_INCORRECTE);
+    bool trobat = false;
     string res = "";
     node *p = _arrel;
-    while (i > 0) {
+    while (not trobat) {
         if (i >= p->_n) {
             i -= p->_n;
             p = p->_sg;
         }
         else {
             res += p->_c;
+            if (p->_fi) {
+                if (i == 0) trobat = true;
+                else --i;
+            }
+            --i;
             p = p->_pf;
         } 
     }

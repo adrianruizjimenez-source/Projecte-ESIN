@@ -1,7 +1,7 @@
   struct node {
   char _c;       
-  bool _fi;      
-  nat _n;        
+  bool _fi; 
+  nat _n;  // nombre de paraules que passen per aquest node
   node* _pf;    
   node* _sg;     
 };
