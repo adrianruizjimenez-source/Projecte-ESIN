@@ -1,4 +1,5 @@
 #include "diccionari.hpp"
+#include <string>
 using namespace std;
 
 diccionari::diccionari() {
@@ -11,15 +12,21 @@ diccionari::diccionari() {
 }
 
 diccionari::diccionari(istream& is) {
-    // yo
+    string p;
+    while (is >> p) {
+        insereix(p);
+    }
 }
 
 diccionari::diccionari(const diccionari& D) {
-    // yo
+    _arrel = copia_nodes(D._arrel);
 }   
 
 diccionari& diccionari::operator=(const diccionari& D) {
-    // yo
+    if (this != &D) {
+        esborrar_nodes(_arrel);
+    }
+    return *this;
 }
 
 diccionari::~diccionari() noexcept {
@@ -57,4 +64,17 @@ void diccionari::esborrar_nodes(node *t) {
         esborrar_nodes(t->_sg);
         delete t;
     }
+}
+
+diccionari::node* diccionari::copia_nodes(node *p) {
+    node *n = nullptr;
+    if (p != nullptr) {
+        n = new node;
+        n->_c = p->_c;
+        n->_fi = p->_fi;
+        n->_n = p->_n;
+        n->_pf = copia_nodes(p->_pf);
+        n->_sg = copia_nodes(p->_sg);
+    }
+    return n;
 }
