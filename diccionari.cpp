@@ -25,6 +25,7 @@ diccionari::diccionari(const diccionari& D) {
 diccionari& diccionari::operator=(const diccionari& D) {
     if (this != &D) {
         esborrar_nodes(_arrel);
+        _arrel = copia_nodes(D._arrel);
     }
     return *this;
 }
