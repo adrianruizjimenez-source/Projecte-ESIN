@@ -56,7 +56,7 @@ nat diccionari::num_pal() const noexcept {
 
 string diccionari::operator[](nat i) const {
     if (i >= num_pal()) throw error(INDEX_INCORRECTE);
-    // 
+    // y
 }
 
 void diccionari::esborrar_nodes(node *t) {
