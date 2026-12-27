@@ -1,4 +1,5 @@
 #include "diccionari.hpp"
+#include <string>
 using namespace std;
 
 diccionari::diccionari() {
@@ -6,15 +7,21 @@ diccionari::diccionari() {
 }
 
 diccionari::diccionari(istream& is) {
-    // yo
+    string p;
+    while (is >> p) {
+        insereix(p);
+    }
 }
 
 diccionari::diccionari(const diccionari& D) {
-    // yo
+    _arrel = D._arrel;
 }   
 
 diccionari& diccionari::operator=(const diccionari& D) {
-    // yo
+    if (this != &D) {
+
+    }
+    return *this;
 }
 
 diccionari::~diccionari() noexcept {
