@@ -1,4 +1,4 @@
-struct node {
+  struct node {
   char _c;       
   bool _fi;      
   nat _n;        
@@ -7,3 +7,5 @@ struct node {
 };
 
 node* _arrel;
+
+static void esborrar_nodes(node *t);

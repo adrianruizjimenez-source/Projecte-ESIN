@@ -2,7 +2,12 @@
 using namespace std;
 
 diccionari::diccionari() {
-    
+    _arrel = new node;
+    _arrel->_c = '\0';
+    _arrel->_fi = true;
+    _arrel->_n = 1;
+    _arrel->_pf = nullptr;
+    _arrel->_sg = nullptr;
 }
 
 diccionari::diccionari(istream& is) {
@@ -18,7 +23,7 @@ diccionari& diccionari::operator=(const diccionari& D) {
 }
 
 diccionari::~diccionari() noexcept {
-
+    esborrar_nodes(_arrel);
 }
 
 void diccionari::insereix(const string& p) {
@@ -44,4 +49,12 @@ nat diccionari::num_pal() const noexcept {
 string diccionari::operator[](nat i) const {
     if (i >= num_pal()) throw error(INDEX_INCORRECTE);
     // yo
+}
+
+static diccionari::void esborrar_nodes(node *t) {
+    if (t != nullptr) {
+        esborrar_nodes(t->_pf);
+        esborrar_nodes(t->_sg);
+        delete t;
+    }
 }
