@@ -58,7 +58,7 @@ string diccionari::operator[](nat i) const {
     // yo
 }
 
-static diccionari::void esborrar_nodes(node *t) {
+void diccionari::esborrar_nodes(node *t) {
     if (t != nullptr) {
         esborrar_nodes(t->_pf);
         esborrar_nodes(t->_sg);
