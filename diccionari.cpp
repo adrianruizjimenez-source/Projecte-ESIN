@@ -52,7 +52,10 @@ void diccionari::satisfan_patro(const vector<string>& q, list<string>& L) const 
 }
                     
 void diccionari::llista_paraules(nat k, list<string>& L) const {
-    
+    L.clear();
+    string s = "";
+    llista_aux(_arrel, s, 0, k, L);
+
 }
 
 nat diccionari::num_pal() const noexcept {
@@ -123,5 +126,16 @@ void diccionari::insereix_aux(node *&t, const string &p, nat i, bool &nova) {
             insereix_aux(t->_pf, p, i + 1, nova);
         }
         if (nova) ++t->_n;
+    }
+}
+
+void diccionari::llista_aux(node *t, string s, nat prof, const nat k, list<string>& L) {
+    if (t != nullptr) {
+        if (prof >= k && t->_fi == true) {
+            L.push_back(s);
+        }
+        for (node *p = t->_pf; p != nullptr; p = p->_sg) {
+            llista_aux(p, s+p->_c, prof + 1, k, L);
+        }
     }
 }
