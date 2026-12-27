@@ -40,7 +40,6 @@ void diccionari::insereix(const string& p) {
         insereix_aux(_arrel->_pf, p, 0, nova);
         if (nova) ++_arrel->_n;
     }
-    
 }
 
 string diccionari::prefix(const string& p) const {
@@ -55,7 +54,6 @@ void diccionari::llista_paraules(nat k, list<string>& L) const {
     L.clear();
     string s = "";
     llista_aux(_arrel, s, 0, k, L);
-
 }
 
 nat diccionari::num_pal() const noexcept {
@@ -78,7 +76,6 @@ string diccionari::operator[](nat i) const {
                 if (i == 0) trobat = true;
                 else --i;
             }
-            --i;
             p = p->_pf;
         } 
     }
@@ -137,7 +134,7 @@ void diccionari::insereix_aux(node *&t, const string &p, nat i, bool &nova) {
 
 void diccionari::llista_aux(node *t, string s, nat prof, const nat k, list<string>& L) {
     if (t != nullptr) {
-        if (prof >= k && t->_fi == true) {
+        if (prof >= k and t->_fi) {
             L.push_back(s);
         }
         for (node *p = t->_pf; p != nullptr; p = p->_sg) {
