@@ -43,7 +43,22 @@ void diccionari::insereix(const string& p) {
 }
 
 string diccionari::prefix(const string& p) const {
-    // yo
+    string res = "";
+    nat max_long = 0;
+    node *n = _arrel->_pf;
+    nat i = 0;
+    while (i < p.size() and n != nullptr and n->_c <= p[i]) {
+        if (n->_c < p[i]) n = n->_sg;
+        else {
+            if (n->_fi) max_long = i+1;
+            n = n->_pf;
+            ++i;
+        }
+    }
+    for (nat j = 0; j < max_long; ++j) {
+        res += p[j];
+    }
+    return res;
 }
 
 void diccionari::satisfan_patro(const vector<string>& q, list<string>& L) const {
