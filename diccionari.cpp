@@ -62,7 +62,7 @@ string diccionari::prefix(const string& p) const {
 }
 
 void diccionari::satisfan_patro(const vector<string>& q, list<string>& L) const {
-    
+
 }
                     
 void diccionari::llista_paraules(nat k, list<string>& L) const {
