@@ -35,7 +35,7 @@ diccionari::~diccionari() noexcept {
 }
 
 void diccionari::insereix(const string& p) {
-
+    
 }
 
 string diccionari::prefix(const string& p) const {
