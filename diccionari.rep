@@ -1,7 +1,9 @@
 struct node {
-    int info;
-    node* f_esq;
-    node* f_dret;
+  char _c;       
+  bool _fi;      
+  nat _n;        
+  node* _pf;    
+  node* _sg;     
 };
 
-nat _mida;
+node* _arrel;
