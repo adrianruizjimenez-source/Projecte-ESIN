@@ -19,7 +19,7 @@ diccionari::diccionari(istream& is) {
 }
 
 diccionari::diccionari(const diccionari& D) {
-    _arrel = D._arrel;
+    _arrel = copia_nodes(D._arrel);
 }   
 
 diccionari& diccionari::operator=(const diccionari& D) {
@@ -64,4 +64,17 @@ void diccionari::esborrar_nodes(node *t) {
         esborrar_nodes(t->_sg);
         delete t;
     }
+}
+
+diccionari::node* diccionari::copia_nodes(node *p) {
+    node *n = nullptr;
+    if (p != nullptr) {
+        n = new node;
+        n->_c = p->_c;
+        n->_fi = p->_fi;
+        n->_n = p->_n;
+        n->_pf = copia_nodes(p->_pf);
+        n->_sg = copia_nodes(p->_sg);
+    }
+    return n;
 }
