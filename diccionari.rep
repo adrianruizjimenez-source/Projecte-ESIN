@@ -9,3 +9,5 @@
 node* _arrel;
 
 static void esborrar_nodes(node *t);
+
+static node* copia_nodes(node *p);
