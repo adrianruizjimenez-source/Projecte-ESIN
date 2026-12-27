@@ -10,3 +10,4 @@ node* _arrel;
 
 static void esborrar_nodes(node *t);
 static node* copia_nodes(node *p);
+static void insereix_aux(node *&t, const string &p, nat i, bool &nova);

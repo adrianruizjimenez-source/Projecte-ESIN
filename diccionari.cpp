@@ -35,6 +35,11 @@ diccionari::~diccionari() noexcept {
 }
 
 void diccionari::insereix(const string& p) {
+    if (p.size() > 0) {
+        bool nova = false;
+        insereix_aux(_arrel->_pf, p, 0, nova);
+        if (nova) ++_arrel->_n;
+    }
     
 }
 
@@ -78,4 +83,29 @@ diccionari::node* diccionari::copia_nodes(node *p) {
         n->_sg = copia_nodes(p->_sg);
     }
     return n;
+}
+
+void diccionari::insereix_aux(node *&t, const string &p, nat i, bool &nova) {
+    if (t == nullptr || t->_c > p[i]) {
+        node *nou = new node;
+        nou->_c = p[i];
+        nou->_fi = false;
+        nou->_n = 0;
+        nou->_pf = nullptr;
+        nou->_sg = t;
+        t = nou;
+    }
+    if (t->_c < p[i]) {
+        insereix_aux(t->_sg, p, i, nova);
+    }
+    else {
+        if (i == p.size() - 1) {
+            nova = !(t->_fi);
+            t->_fi = true;
+        }
+        else {
+            insereix_aux(t->_pf, p, i + 1, nova);
+        }
+        if (nova) ++t->_n;
+    }
 }
