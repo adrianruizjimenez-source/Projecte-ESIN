@@ -1,0 +1,6 @@
+const diccionari* _dicc;  
+string _parcial;          
+string _errors;
+nat _mida_par;           
+nat _rondes;              
+bool _provades[26];

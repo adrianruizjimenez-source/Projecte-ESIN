@@ -3,3 +3,5 @@ struct node {
     node* f_esq;
     node* f_dret;
 };
+
+nat _mida;
